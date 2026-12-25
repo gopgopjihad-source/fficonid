@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZX Item Info — Free Fire Asset Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080a;
+      --surface: rgba(13, 15, 20, 0.82);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.17);
+      --text: #f3f5f8;
+      --text-secondary: #8c95a6;
+      --text-muted: #5a6375;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --danger: #f87171;
+      --radius: 14px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(60% 42% at 50% -8%, rgba(56, 189, 248, 0.13) 0%, rgba(124, 58, 237, 0.06) 45%, transparent 100%),
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 26px 26px;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(13, 15, 20, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      margin-bottom: 54px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+      color: #07080a;
+      display: grid;
+      place-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 38px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #ffffff 25%, #8c95a6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      transition: border-color 0.25s var(--ease);
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .endpoint-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #08090d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13.5px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .method-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .endpoint-path {
+      color: #e2e8f0;
+    }
+
+    .endpoint-path span {
+      color: var(--cyan);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .input-wrap .icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: #08090d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px 12px 40px;
+      color: var(--text);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    input[type="text"]:focus {
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #07080a;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), opacity 0.18s var(--ease);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-hover);
+    }
+
+    .quick-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .status-line {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      min-height: 20px;
+    }
+
+    .status-line.error { color: var(--danger); }
+    .status-line.ok { color: var(--emerald); }
+
+    .preview-panel {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      align-items: center;
+      background: #08090d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      animation: fadeUp 0.35s var(--ease);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .preview-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-stage {
+      height: 170px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%),
+        repeating-conic-gradient(#11141c 0% 25%, #0a0c11 0% 50%) 50% / 16px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .preview-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .meta-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .meta-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      word-break: break-all;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 700px) {
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feat {
+      background: rgba(13, 15, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .feat-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .feat h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .feat p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .footer {
+      margin-top: 44px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .dev-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .dev-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .dev-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .tg-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(42, 171, 238, 0.1);
+      border: 1px solid rgba(42, 171, 238, 0.32);
+      color: #e0f2fe;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.2s var(--ease);
+    }
+
+    .tg-button:hover {
+      background: rgba(42, 171, 238, 0.18);
+      border-color: rgba(42, 171, 238, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .tg-logo {
+      width: 18px;
+      height: 18px;
+      fill: #2aabee;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <div class="wrapper">
+    <nav class="nav">
+      <a class="brand" href="./">
+        <span class="brand-mark">ZX</span>
+        <span>ZX Item Info</span>
+      </a>
+      <span class="status-pill">
+        <span class="dot"></span>
+        Live on GitHub
+      </span>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">
+        <svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Instant Free Fire Asset Lookup
+      </div>
+      <h1>Item ID to Crisp PNG</h1>
+      <p>Enter any Free Fire Banner, Avatar, Outfit, Weapon, or Pet ID to preview and download its original transparent PNG instantly.</p>
+    </header>
+
+    <section class="features">
+      <div class="feat">
+        <div class="feat-icon">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <h3>Original PNG</h3>
+        <p>Loads high-resolution transparent icons directly with zero compression artifacts.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3>Clean Route</h3>
+        <p>Supports direct lookup via <code>/item-info=ID</code> right from your GitHub Pages URL.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Multi-CDN</h3>
+        <p>Automatic fallback across multiple Free Fire asset mirrors for maximum uptime.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Endpoint Lookup
+        </div>
+        <button class="btn-ghost" onclick="copyEndpoint()">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy Route
+        </button>
+      </div>
+
+      <div class="endpoint-bar">
+        <span class="method-badge">GET</span>
+        <span class="endpoint-path"><span id="basePathText"></span>item-info=<span id="liveIdText">{id}</span></span>
+      </div>
+
+      <div class="search-row">
+        <div class="input-wrap">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="itemIdInput" type="text" inputmode="numeric" placeholder="Enter Item / Banner / Avatar ID (e.g. 901039011)" />
+        </div>
+        <button id="fetchBtn" class="btn-primary" onclick="fetchItem()">
+          <svg class="icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Show Image
+        </button>
+      </div>
+
+      <div class="quick-row">
+        <span>Quick test:</span>
+        <button class="chip" onclick="quickTest('901039011')">Banner 901039011</button>
+        <button class="chip" onclick="quickTest('902039011')">Avatar 902039011</button>
+        <button class="chip" onclick="quickTest('203000101')">Outfit 203000101</button>
+        <button class="chip" onclick="quickTest('907101001')">Weapon 907101001</button>
+      </div>
+
+      <div id="statusLine" class="status-line"></div>
+
+      <div id="previewPanel" class="preview-panel hidden">
+        <div class="preview-stage">
+          <img id="previewImg" alt="Item PNG" crossorigin="anonymous" />
+        </div>
+        <div>
+          <div class="meta-title" id="metaName">Item Preview</div>
+          <div class="meta-sub" id="metaUrl"></div>
+          <div class="actions">
+            <button class="btn-ghost" onclick="downloadPng()">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PNG
+            </button>
+            <button class="btn-ghost" onclick="copyDirectUrl()">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy PNG URL
+            </button>
+            <a id="openRawLink" class="btn-ghost" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Open Raw
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="dev-info">
+        <span class="dev-name">ZX Jihad</span>
+        <span class="dev-sub">Free Fire Asset Lookup • Hosted on GitHub Pages</span>
+      </div>
+      <a class="tg-button" href="https://t.me/jihad_x_leaker" target="_blank" rel="noopener">
+        <svg class="tg-logo" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span>@jihad_x_leaker</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    const ICON_SOURCES = [
+      (id) => `./icons/${id}.png`,
+      (id) => `https://freefiremobile-a.akamaihd.net/common/Local/PK/FF_UI_Icon/${id}.png`,
+      (id) => `https://raw.githubusercontent.com/I-SHOW-AKIRU200/AKIRU-ICONS/main/ICONS/${id}.png`,
+      (id) => `https://raw.githubusercontent.com/ShahGCreator/icon/main/PNG/${id}.png`,
+      (id) => `https://raw.githubusercontent.com/jinix6/ff-resources/main/pngs/300x300/${id}.png`
+    ];
+
+    const ITEM_DB_URLS = [
+      "https://raw.githubusercontent.com/I-SHOW-AKIRU200/AKIRU-ICONS/main/itemData.json",
+      "https://raw.githubusercontent.com/ShahGCreator/icon/main/itemData.json"
+    ];
+
+    const baseDir = window.location.origin + window.location.pathname.replace(/\/index\.html$/, "/").replace(/[^/]*$/, "");
+    document.getElementById("basePathText").textContent = baseDir;
+
+    let itemNames = {};
+    let currentPngUrl = "";
+    let currentId = "";
+
+    async function loadItemNames() {
+      for (const url of ITEM_DB_URLS) {
+        try {
+          const r = await fetch(url);
+          if (!r.ok) continue;
+          const data = await r.json();
+          if (Array.isArray(data)) {
+            for (const x of data) {
+              const id = x.itemID || x.id || x.Id;
+              const nm = x.description || x.name || x.Name;
+              if (id && nm) itemNames[String(id)] = String(nm).trim();
+            }
+          } else if (data && typeof data === "object") {
+            for (const [k, v] of Object.entries(data)) {
+              if (typeof v === "string") itemNames[k] = v.trim();
+              else if (v && typeof v === "object") {
+                const nm = v.name || v.description || v.Name;
+                if (nm) itemNames[k] = String(nm).trim();
+              }
+            }
+          }
+          if (Object.keys(itemNames).length > 0) return;
+        } catch (_) {}
+      }
+    }
+
+    function resolveIcon(id) {
+      return new Promise((resolve) => {
+        let i = 0;
+        function next() {
+          if (i >= ICON_SOURCES.length) return resolve(null);
+          const url = ICON_SOURCES[i++](id);
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => resolve(url);
+          img.onerror = () => next();
+          img.src = url;
+        }
+        next();
+      });
+    }
+
+    function setStatus(text, type = "") {
+      const el = document.getElementById("statusLine");
+      el.className = `status-line ${type}`;
+      el.textContent = text;
+    }
+
+    function quickTest(id) {
+      document.getElementById("itemIdInput").value = id;
+      fetchItem();
+    }
+
+    async function fetchItem() {
+      const id = document.getElementById("itemIdInput").value.trim();
+      const btn = document.getElementById("fetchBtn");
+      const panel = document.getElementById("previewPanel");
+
+      if (!id || !/^\d+$/.test(id)) {
+        setStatus("Please enter a valid numeric Item ID.", "error");
+        panel.classList.add("hidden");
+        return;
+      }
+
+      document.getElementById("liveIdText").textContent = id;
+      btn.disabled = true;
+      setStatus(`Fetching item-info=${id} ...`);
+      panel.classList.add("hidden");
+
+      const foundUrl = await resolveIcon(id);
+      btn.disabled = false;
+
+      if (!foundUrl) {
+        setStatus(`Image not found for ID ${id}.`, "error");
+        return;
+      }
+
+      currentPngUrl = foundUrl;
+      currentId = id;
+
+      document.getElementById("previewImg").src = foundUrl;
+      document.getElementById("metaName").textContent = itemNames[id] || `Item #${id}`;
+      document.getElementById("metaUrl").textContent = foundUrl;
+      document.getElementById("openRawLink").href = foundUrl;
+
+      panel.classList.remove("hidden");
+      setStatus(`Loaded PNG for ID ${id}.`, "ok");
+    }
+
+    async function downloadPng() {
+      if (!currentPngUrl) return;
+      try {
+        const res = await fetch(currentPngUrl);
+        const blob = await res.blob();
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `item_${currentId}.png`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } catch (_) {
+        window.open(currentPngUrl, "_blank");
+      }
+    }
+
+    function copyEndpoint() {
+      const id = document.getElementById("itemIdInput").value.trim() || "{id}";
+      navigator.clipboard.writeText(`${baseDir}item-info=${id}`);
+      setStatus("Route copied to clipboard.", "ok");
+    }
+
+    function copyDirectUrl() {
+      if (!currentPngUrl) return;
+      navigator.clipboard.writeText(currentPngUrl);
+      setStatus("Direct PNG URL copied to clipboard.", "ok");
+    }
+
+    document.getElementById("itemIdInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") fetchItem();
+    });
+
+    (function init() {
+      loadItemNames();
+      const params = new URLSearchParams(window.location.search);
+      const qId = params.get("item-info") || params.get("id");
+      if (qId && /^\d+$/.test(qId)) {
+        document.getElementById("itemIdInput").value = qId;
+        fetchItem();
+      }
+    })();
+  </script>
+</body>
+</html>
