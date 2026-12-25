@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZX Item Info — Free Fire Asset Finder</title>
+  <title>ZX Item Info — Clean Free Fire Asset Finder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #07080a;
-      --surface: rgba(13, 15, 20, 0.82);
+      --surface: rgba(13, 15, 20, 0.84);
       --border: rgba(255, 255, 255, 0.08);
       --border-hover: rgba(255, 255, 255, 0.17);
       --text: #f3f5f8;
@@ -23,15 +23,8 @@
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -73,7 +66,7 @@
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 999px;
-      margin-bottom: 54px;
+      margin-bottom: 52px;
     }
 
     .brand {
@@ -154,7 +147,7 @@
     .hero p {
       font-size: 15px;
       color: var(--text-secondary);
-      max-width: 500px;
+      max-width: 520px;
       margin: 0 auto;
     }
 
@@ -167,9 +160,7 @@
       transition: border-color 0.25s var(--ease);
     }
 
-    .card:hover {
-      border-color: var(--border-hover);
-    }
+    .card:hover { border-color: var(--border-hover); }
 
     .card-header {
       display: flex;
@@ -226,13 +217,8 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
-    .endpoint-path {
-      color: #e2e8f0;
-    }
-
-    .endpoint-path span {
-      color: var(--cyan);
-    }
+    .endpoint-path { color: #e2e8f0; }
+    .endpoint-path span { color: var(--cyan); }
 
     .search-row {
       display: flex;
@@ -289,16 +275,8 @@
       transition: transform 0.18s var(--ease), opacity 0.18s var(--ease);
     }
 
-    .btn-primary:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none;
-    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
     .btn-ghost {
       display: inline-flex;
@@ -322,11 +300,19 @@
       border-color: var(--border-hover);
     }
 
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
     .quick-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 12px;
       flex-wrap: wrap;
       font-size: 12px;
       color: var(--text-muted);
@@ -349,6 +335,23 @@
       background: rgba(255, 255, 255, 0.07);
     }
 
+    .toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-wrap input {
+      accent-color: var(--cyan);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
     .status-line {
       margin-top: 12px;
       font-size: 13px;
@@ -362,7 +365,7 @@
     .preview-panel {
       margin-top: 18px;
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 280px 1fr;
       gap: 20px;
       align-items: center;
       background: #08090d;
@@ -377,29 +380,29 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 640px) {
-      .preview-panel {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 680px) {
+      .preview-panel { grid-template-columns: 1fr; }
     }
 
     .preview-stage {
-      height: 170px;
+      min-height: 168px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background:
-        radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%),
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.04) 0%, transparent 70%),
         repeating-conic-gradient(#11141c 0% 25%, #0a0c11 0% 50%) 50% / 16px 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 12px;
+      overflow: hidden;
     }
 
     .preview-stage img {
       max-width: 100%;
-      max-height: 100%;
+      max-height: 200px;
       object-fit: contain;
+      border-radius: 4px;
     }
 
     .meta-title {
@@ -407,6 +410,18 @@
       font-weight: 600;
       letter-spacing: -0.02em;
       margin-bottom: 6px;
+    }
+
+    .meta-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
     .meta-sub {
@@ -431,9 +446,7 @@
     }
 
     @media (max-width: 700px) {
-      .features {
-        grid-template-columns: 1fr;
-      }
+      .features { grid-template-columns: 1fr; }
     }
 
     .feat {
@@ -455,16 +468,8 @@
       color: var(--text);
     }
 
-    .feat h3 {
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .feat p {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
+    .feat h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .feat p { font-size: 12.5px; color: var(--text-secondary); }
 
     .footer {
       margin-top: 44px;
@@ -477,22 +482,9 @@
       flex-wrap: wrap;
     }
 
-    .dev-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .dev-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .dev-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
+    .dev-info { display: flex; flex-direction: column; gap: 3px; }
+    .dev-name { font-size: 14px; font-weight: 600; color: var(--text); }
+    .dev-sub { font-size: 12.5px; color: var(--text-muted); }
 
     .tg-button {
       display: inline-flex;
@@ -515,15 +507,8 @@
       transform: translateY(-1px);
     }
 
-    .tg-logo {
-      width: 18px;
-      height: 18px;
-      fill: #2aabee;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .tg-logo { width: 18px; height: 18px; fill: #2aabee; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -544,33 +529,33 @@
     <header class="hero">
       <div class="eyebrow">
         <svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        Instant Free Fire Asset Lookup
+        Auto Flat Banner &amp; Clean Asset Extractor
       </div>
-      <h1>Item ID to Crisp PNG</h1>
-      <p>Enter any Free Fire Banner, Avatar, Outfit, Weapon, or Pet ID to preview and download its original transparent PNG instantly.</p>
+      <h1>Clean Flat Banners &amp; Item PNGs</h1>
+      <p>Automatically strips tilted card borders and duplicate frames from Free Fire Banner IDs, delivering crisp full-bleed PNG artwork.</p>
     </header>
 
     <section class="features">
       <div class="feat">
         <div class="feat-icon">
-          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
         </div>
-        <h3>Original PNG</h3>
-        <p>Loads high-resolution transparent icons directly with zero compression artifacts.</p>
+        <h3>Auto Flat Banner</h3>
+        <p>Detects <code>901...</code> Banner IDs, straightens the tilt, and removes the double-card frame automatically.</p>
       </div>
       <div class="feat">
         <div class="feat-icon">
           <svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
         </div>
-        <h3>Clean Route</h3>
-        <p>Supports direct lookup via <code>/item-info=ID</code> right from your GitHub Pages URL.</p>
+        <h3>Direct Route</h3>
+        <p>Open <code>/item-info=ID</code> directly to render and download the clean borderless PNG.</p>
       </div>
       <div class="feat">
         <div class="feat-icon">
           <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </div>
         <h3>Multi-CDN</h3>
-        <p>Automatic fallback across multiple Free Fire asset mirrors for maximum uptime.</p>
+        <p>Checks your local <code>banners/</code> folder first, then falls back seamlessly across Free Fire CDNs.</p>
       </div>
     </section>
 
@@ -594,43 +579,49 @@
       <div class="search-row">
         <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="itemIdInput" type="text" inputmode="numeric" placeholder="Enter Item / Banner / Avatar ID (e.g. 901039011)" />
+          <input id="itemIdInput" type="text" inputmode="numeric" placeholder="Enter Banner / Avatar / Outfit ID (e.g. 901039011)" />
         </div>
         <button id="fetchBtn" class="btn-primary" onclick="fetchItem()">
           <svg class="icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          Show Image
+          Show Clean Image
         </button>
       </div>
 
-      <div class="quick-row">
-        <span>Quick test:</span>
-        <button class="chip" onclick="quickTest('901039011')">Banner 901039011</button>
-        <button class="chip" onclick="quickTest('902039011')">Avatar 902039011</button>
-        <button class="chip" onclick="quickTest('203000101')">Outfit 203000101</button>
-        <button class="chip" onclick="quickTest('907101001')">Weapon 907101001</button>
+      <div class="controls-row">
+        <div class="quick-row">
+          <span>Quick test:</span>
+          <button class="chip" onclick="quickTest('901039011')">Banner 901039011</button>
+          <button class="chip" onclick="quickTest('902039011')">Avatar 902039011</button>
+          <button class="chip" onclick="quickTest('203000101')">Outfit 203000101</button>
+        </div>
+        <label class="toggle-wrap">
+          <input id="flatBannerToggle" type="checkbox" checked onchange="reRenderCurrent()" />
+          <span>Auto Clean Flat Banner (Remove Card Frame)</span>
+        </label>
       </div>
 
       <div id="statusLine" class="status-line"></div>
 
       <div id="previewPanel" class="preview-panel hidden">
         <div class="preview-stage">
-          <img id="previewImg" alt="Item PNG" crossorigin="anonymous" />
+          <img id="previewImg" alt="Clean PNG Preview" />
         </div>
         <div>
+          <span id="modeBadge" class="meta-badge">Clean Flat Banner</span>
           <div class="meta-title" id="metaName">Item Preview</div>
           <div class="meta-sub" id="metaUrl"></div>
           <div class="actions">
             <button class="btn-ghost" onclick="downloadPng()">
               <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download PNG
+              Download Clean PNG
             </button>
-            <button class="btn-ghost" onclick="copyDirectUrl()">
+            <button class="btn-ghost" onclick="copyRouteUrl()">
               <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              Copy PNG URL
+              Copy Route Link
             </button>
-            <a id="openRawLink" class="btn-ghost" target="_blank" rel="noopener">
+            <a id="openRouteLink" class="btn-ghost" target="_blank" rel="noopener">
               <svg class="icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              Open Raw
+              Open Full View
             </a>
           </div>
         </div>
@@ -640,7 +631,7 @@
     <footer class="footer">
       <div class="dev-info">
         <span class="dev-name">ZX Jihad</span>
-        <span class="dev-sub">Free Fire Asset Lookup • Hosted on GitHub Pages</span>
+        <span class="dev-sub">Clean Free Fire Asset Endpoint • GitHub Pages</span>
       </div>
       <a class="tg-button" href="https://t.me/jihad_x_leaker" target="_blank" rel="noopener">
         <svg class="tg-logo" viewBox="0 0 24 24" aria-hidden="true">
@@ -651,29 +642,17 @@
     </footer>
   </div>
 
+  <script src="banner_engine.js"></script>
   <script>
-    const ICON_SOURCES = [
-      (id) => `./icons/${id}.png`,
-      (id) => `https://freefiremobile-a.akamaihd.net/common/Local/PK/FF_UI_Icon/${id}.png`,
-      (id) => `https://raw.githubusercontent.com/I-SHOW-AKIRU200/AKIRU-ICONS/main/ICONS/${id}.png`,
-      (id) => `https://raw.githubusercontent.com/ShahGCreator/icon/main/PNG/${id}.png`,
-      (id) => `https://raw.githubusercontent.com/jinix6/ff-resources/main/pngs/300x300/${id}.png`
-    ];
-
-    const ITEM_DB_URLS = [
-      "https://raw.githubusercontent.com/I-SHOW-AKIRU200/AKIRU-ICONS/main/itemData.json",
-      "https://raw.githubusercontent.com/ShahGCreator/icon/main/itemData.json"
-    ];
-
     const baseDir = window.location.origin + window.location.pathname.replace(/\/index\.html$/, "/").replace(/[^/]*$/, "");
     document.getElementById("basePathText").textContent = baseDir;
 
     let itemNames = {};
-    let currentPngUrl = "";
+    let currentResult = null;
     let currentId = "";
 
     async function loadItemNames() {
-      for (const url of ITEM_DB_URLS) {
+      for (const url of ZX_ENGINE.ITEM_DB_URLS) {
         try {
           const r = await fetch(url);
           if (!r.ok) continue;
@@ -696,22 +675,6 @@
           if (Object.keys(itemNames).length > 0) return;
         } catch (_) {}
       }
-    }
-
-    function resolveIcon(id) {
-      return new Promise((resolve) => {
-        let i = 0;
-        function next() {
-          if (i >= ICON_SOURCES.length) return resolve(null);
-          const url = ICON_SOURCES[i++](id);
-          const img = new Image();
-          img.crossOrigin = "anonymous";
-          img.onload = () => resolve(url);
-          img.onerror = () => next();
-          img.src = url;
-        }
-        next();
-      });
     }
 
     function setStatus(text, type = "") {
@@ -741,38 +704,50 @@
       setStatus(`Fetching item-info=${id} ...`);
       panel.classList.add("hidden");
 
-      const foundUrl = await resolveIcon(id);
+      const cleanMode = document.getElementById("flatBannerToggle").checked;
+      const res = await ZX_ENGINE.loadAndProcess(id, cleanMode);
       btn.disabled = false;
 
-      if (!foundUrl) {
+      if (!res) {
         setStatus(`Image not found for ID ${id}.`, "error");
         return;
       }
 
-      currentPngUrl = foundUrl;
       currentId = id;
+      currentResult = res;
 
-      document.getElementById("previewImg").src = foundUrl;
+      document.getElementById("previewImg").src = res.displayUrl;
+      document.getElementById("modeBadge").textContent = res.label;
       document.getElementById("metaName").textContent = itemNames[id] || `Item #${id}`;
-      document.getElementById("metaUrl").textContent = foundUrl;
-      document.getElementById("openRawLink").href = foundUrl;
+      document.getElementById("metaUrl").textContent = `${baseDir}item-info=${id}`;
+      document.getElementById("openRouteLink").href = `${baseDir}item-info=${id}`;
 
       panel.classList.remove("hidden");
-      setStatus(`Loaded PNG for ID ${id}.`, "ok");
+      setStatus(`Loaded ${res.label} for ID ${id}.`, "ok");
+    }
+
+    function reRenderCurrent() {
+      if (currentId) fetchItem();
     }
 
     async function downloadPng() {
-      if (!currentPngUrl) return;
+      if (!currentResult) return;
+      const a = document.createElement("a");
+      if (currentResult.dataUrl) {
+        a.href = currentResult.dataUrl;
+        a.download = `banner_${currentId}_clean.png`;
+        a.click();
+        return;
+      }
       try {
-        const res = await fetch(currentPngUrl);
-        const blob = await res.blob();
-        const a = document.createElement("a");
+        const resp = await fetch(currentResult.displayUrl);
+        const blob = await resp.blob();
         a.href = URL.createObjectURL(blob);
         a.download = `item_${currentId}.png`;
         a.click();
         URL.revokeObjectURL(a.href);
       } catch (_) {
-        window.open(currentPngUrl, "_blank");
+        window.open(currentResult.displayUrl, "_blank");
       }
     }
 
@@ -782,10 +757,10 @@
       setStatus("Route copied to clipboard.", "ok");
     }
 
-    function copyDirectUrl() {
-      if (!currentPngUrl) return;
-      navigator.clipboard.writeText(currentPngUrl);
-      setStatus("Direct PNG URL copied to clipboard.", "ok");
+    function copyRouteUrl() {
+      if (!currentId) return;
+      navigator.clipboard.writeText(`${baseDir}item-info=${currentId}`);
+      setStatus("Route link copied to clipboard.", "ok");
     }
 
     document.getElementById("itemIdInput").addEventListener("keydown", (e) => {
