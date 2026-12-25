@@ -3,63 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZX Item Info</title>
+  <title>ZX Item Image</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
       min-height: 100vh;
       background: #07080a;
       color: #f3f5f8;
       font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
     }
     img {
-      max-width: 90vw;
-      max-height: 80vh;
+      max-width: min(92vw, 960px);
+      max-height: 82vh;
       object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: none;
     }
     .msg {
       color: #8c95a6;
       font-size: 14px;
     }
+    .bar {
+      display: none;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f3f5f8;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.12); }
   </style>
 </head>
 <body>
-  <div id="stage" class="msg">Loading...</div>
-  <script>
-    const ICON_SOURCES = [
-      (id) => `./icons/${id}.png`,
-      (id) => `https://freefiremobile-a.akamaihd.net/common/Local/PK/FF_UI_Icon/${id}.png`,
-      (id) => `https://raw.githubusercontent.com/I-SHOW-AKIRU200/AKIRU-ICONS/main/ICONS/${id}.png`,
-      (id) => `https://raw.githubusercontent.com/ShahGCreator/icon/main/PNG/${id}.png`,
-      (id) => `https://raw.githubusercontent.com/jinix6/ff-resources/main/pngs/300x300/${id}.png`
-    ];
+  <div id="msg" class="msg">Loading clean image...</div>
+  <img id="outImg" alt="Item Image" />
+  <div id="bar" class="bar">
+    <a id="dlBtn" class="btn" download="item.png">Download PNG</a>
+    <a class="btn" href="./">Home</a>
+  </div>
 
-    const match = window.location.pathname.match(/item-info=(\d+)/i);
-    if (match) {
-      const id = match[1];
-      let i = 0;
-      function tryNext() {
-        if (i >= ICON_SOURCES.length) {
-          document.getElementById("stage").textContent = `Image not found for ID ${id}`;
-          return;
-        }
-        const url = ICON_SOURCES[i++](id);
-        const img = new Image();
-        img.onload = () => {
-          // Redirect directly to the raw PNG image
-          window.location.replace(url);
-        };
-        img.onerror = () => tryNext();
-        img.src = url;
+  <script src="./banner_engine.js"></script>
+  <script>
+    (async function () {
+      const match = window.location.pathname.match(/item-info=(\d+)/i);
+      if (!match) {
+        window.location.replace("./");
+        return;
       }
-      tryNext();
-    } else {
-      window.location.replace("./");
-    }
+      const id = match[1];
+      document.title = `Item ${id} — ZX`;
+      const res = await ZX_ENGINE.loadAndProcess(id, true);
+      if (!res) {
+        document.getElementById("msg").textContent = `Image not found for ID ${id}`;
+        return;
+      }
+      const imgEl = document.getElementById("outImg");
+      imgEl.src = res.displayUrl;
+      imgEl.style.display = "block";
+      document.getElementById("msg").style.display = "none";
+
+      const dlBtn = document.getElementById("dlBtn");
+      dlBtn.href = res.dataUrl || res.displayUrl;
+      dlBtn.download = `item_${id}.png`;
+      document.getElementById("bar").style.display = "flex";
+    })();
   </script>
 </body>
 </html>
